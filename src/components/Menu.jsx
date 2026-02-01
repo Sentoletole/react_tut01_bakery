@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCart } from '../context/CartContext';
 import './Menu.css';
 
 // Menu data - demonstrating props and data structure
@@ -16,6 +17,15 @@ const menuItems = [
 ];
 
 function MenuItem({ item }) {
+  const { addToCart } = useCart();
+  const [added, setAdded] = useState(false);
+
+  const handleAddToCart = () => {
+    addToCart(item);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
+  };
+
   return (
     <div className="menu-item">
       <div className="menu-item-info">
@@ -23,7 +33,12 @@ function MenuItem({ item }) {
         <p className="menu-item-description">{item.description}</p>
         <p className="menu-item-price">${item.price.toFixed(2)}</p>
       </div>
-      <button className="add-to-cart-btn">Add to Cart</button>
+      <button 
+        className={`add-to-cart-btn ${added ? 'added' : ''}`}
+        onClick={handleAddToCart}
+      >
+        {added ? '✓ Added!' : 'Add to Cart'}
+      </button>
     </div>
   );
 }
